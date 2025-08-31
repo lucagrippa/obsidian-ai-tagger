@@ -93,5 +93,21 @@ export class AiTaggerSettingTab extends PluginSettingTab {
                         await this.plugin.saveSettings();
                     }),
             );
+
+        // Insertion Point dropdown
+        new Setting(containerElement)
+            .setName('Insertion Point')
+            .setDesc('Choose where to insert tags: "Cursor" inserts at the cursor\'s current position; "Frontmatter" inserts into the note\'s frontmatter.')
+            .addDropdown(dropDown => {
+                dropDown.addOptions({
+                    Frontmatter: 'Frontmatter',
+                    Cursor: 'Cursor',
+                });
+                dropDown.setValue(this.plugin.settings.insertionPoint ?? 'Frontmatter');
+                dropDown.onChange(async (value) => {
+                    this.plugin.settings.insertionPoint = value as 'Frontmatter' | 'Cursor';
+                    await this.plugin.saveSettings();
+                });
+            });
     }
 }
