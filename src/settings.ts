@@ -12,5 +12,6 @@ export interface AiTaggerSettings {
 	useCustomBaseUrl: boolean;
 	customBaseUrl: string;
 	lowerCaseMode: boolean;
+	insertionPoint?: 'Frontmatter' | 'Cursor';
 	[key: `${string}ApiKey`]: string;
 }
